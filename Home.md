@@ -2,7 +2,7 @@
 
 A Guice module for injecting typesafe configurations from property files using annotations and constructor injection.
 
-* Use any property source, including .properties and .yaml. Add your own by implementing ConfigSource.
+* Use any configuration source, including .properties and .yaml. Add your own by implementing ConfigSource.
 * Use the built-in property annotation, or use your own.
 * Use the built-in type converters, or add your own.
 
@@ -32,32 +32,32 @@ Consider this YAML property file.
     ...
     public class ConfigConsumer {
 
-        private final String textValue;
-        private final Optional<String> notSpecifiedTextValue;
-        private final boolean boolValue;
-        private final BigDecimal bigDecimalValue;
-        private final double doubleValue;
-        private final String textListText;
-        private final List<String> textList;
-        private final List<BigDecimal> bigDecimalList;
-        private final SortedSet<Integer> sortedSet;
-        private final Map<Integer, Integer> integerMap;
-        private final SortedMap<Integer, String> sortedMap;
-        private final NavigableMap<String, String> stringMap;
+        final String textValue;
+        final Optional<String> notSpecifiedTextValue;
+        final boolean boolValue;
+        final BigDecimal bigDecimalValue;
+        final double doubleValue;
+        final String textListText;
+        final List<String> textList;
+        final List<BigDecimal> bigDecimalList;
+        final SortedSet<Integer> sortedSet;
+        final Map<Integer, Integer> integerMap;
+        final SortedMap<Integer, String> sortedMap;
+        final NavigableMap<String, String> stringMap;
 
         @Inject
-        public ConfigConsumer(final @Config("text") String textValue,
-                              final @Config("not-specified") Optional<String> notSpecifiedTextValue,
-                              final @Config("boolean") boolean boolValue,
-                              final @Config("float") BigDecimal bigDecimalValue,
-                              final @Config("float") double doubleValue,
-                              final @Config("list") String textListText,
-                              final @Config("list") List<String> textList,
-                              final @Config("list") List<BigDecimal> bigDecimalList,
-                              final @Config("list") SortedSet<Integer> sortedSet,
-                              final @Config("map") Map<Integer, Integer> integerMap,
-                              final @Config("map") SortedMap<Integer, String> sortedMap,
-                              final @Config("map") NavigableMap<String, String> stringMap) {
+        public ConfigConsumer(@Config("text") String textValue,
+                              @Config("not-specified") Optional<String> notSpecifiedTextValue,
+                              @Config("boolean") boolean boolValue,
+                              @Config("float") BigDecimal bigDecimalValue,
+                              @Config("float") double doubleValue,
+                              @Config("list") String textListText,
+                              @Config("list") List<String> textList,
+                              @Config("list") List<BigDecimal> bigDecimalList,
+                              @Config("list") SortedSet<Integer> sortedSet,
+                              @Config("map") Map<Integer, Integer> integerMap,
+                              @Config("map") SortedMap<Integer, String> sortedMap,
+                              @Config("map") NavigableMap<String, String> stringMap) {
             this.textValue = textValue;
             this.notSpecifiedTextValue = notSpecifiedTextValue;
             this.boolValue = boolValue;
