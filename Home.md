@@ -8,9 +8,9 @@ A Guice module for injecting typesafe configurations from property files using a
 
 ## Injecting a property
 
-Consider this YAML property file.
-
 ### YAML File
+
+Consider this YAML property file:
 
     boolean: true  
     integer: 3  
